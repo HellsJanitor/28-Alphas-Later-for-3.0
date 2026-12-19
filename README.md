@@ -2,27 +2,7 @@
 
 **Will you survive?**
 
-The idea behind this mod is to slow progression, and generally extend the time for a playthrough, while keeping the vanilla look and feel.
-
-> [!IMPORTANT]
->28/7/26 mod version 3.1.0.0
-
- - Known issues: The truck's trailer visuals need some polish in multiplayer
- 
-> [!CAUTION]
-> *Shouldn't* require a new save, but always make a backup, just in case.
-
-> [!IMPORTANT]
->25/6/26 mod version 3.0.0.0
-
- - Known Issues: OCBMicroSplat is **not** updated as yet, so custom ore nodes have vanilla textures.
- 
- - Some UI issues with all passive collectors. Doesn't affect functionality, and will be fixed in a future update/fix.
-
- - Some reports of drink sources refilling. This will be fixed in an upcoming update.
-
-> [!CAUTION]
-> Will require a new save, and is only compatible with base game version 3.0.0 and above.
+The idea behind this mod is to slow progression and generally extend the time for a playthrough, while keeping the vanilla look and feel.
 
 # FEATURES 
 
@@ -43,9 +23,9 @@ The idea behind this mod is to slow progression, and generally extend the time f
 
 Despair is dynamically affected by various factors, including:
 
-1. Darkness. Too dark, and your Despair will increase dramatically. Torches, helmet lights and flashlights will mitigate this. Use these in conjunction with a campfire for the best effect.
+1. Darkness. Too dark, and your Despair will increase dramatically. Torches, helmet lights, and flashlights will mitigate this. Use these in conjunction with a campfire for the best effect.
 2. Temperature. If you’re freezing or sweltering, your Despair will also increase dramatically. Find shelter!
-3. Environment: Varying degrees of “wetness” will change how Despair affects you, as will your shelter. If you’re warm, dry, sheltered, well lit or resting on a bed or bedroll, AND near an operating campfire,forge or chem station, you can effectively “treat” Despair.
+3. Environment: Varying degrees of “wetness” will change how Despair affects you, as will your shelter. If you’re warm, dry, sheltered, well lit or resting on a bed or bedroll, AND near an operating campfire, forge, or chem station, you can effectively “treat” Despair.
 4. Hunger and thirst affect how quickly your despair increases. Starvation/dehydration will drastically increase the rate at which you become affected by despair.
 5. Injuries will affect how quickly your despair increases.
 6. There is medication in trader stock and rare medical loot to treat your despair.
@@ -64,19 +44,19 @@ Despair is dynamically affected by various factors, including:
 
  - There are more zombies in the world. Biomes are gamestaged, which means zombies get tougher and their number increases as you level up.
 
- - Nights are dangerous and a lot darker, downtown is **much** more dangerous.
+ - Nights are dangerous and a lot darker; downtown is **much** more dangerous.
  
 ## Water rework
 
 ### Water has been completely overhauled for this version of the mod.
 
-1. There are no jars. You start with a reusable canteen, which can be filled from water sources in the world, like sinks, toilets, water coolers etc.
+1. There are no jars. You start with a reusable canteen, which can be filled from water sources in the world, like sinks, toilets, water coolers, etc.
 2. There are 3 types of drink containers - a canteen for water, a thermal cup/mug for teas and coffees, and a sports bottle for juices and smoothies.
-3. The blue barrels found in the world can be picked up, repaired, and placed as water storage. A single barrel holds 30 water, and 4 stack pallet holds 120.
+3. The blue barrels found in the world can be picked up, repaired, and placed as water storage. A single barrel holds 30 water, and a 4-stack pallet holds 120.
 4. Standing water in the world cannot be used for anything except filling buckets and drinking with an empty hand.
 5. In order to cook any recipe that requires water, you need clean water in your canteen.
 6. Water and other drinks cannot be mixed in the same container. If you have murky water in your canteen, you'll need to store it, boil it, or dump it before you can fill the canteen with another type of water.
-7. Same method applies to other drinks containers. You can't mix coffee and Blackstrap coffee, nor can you mix tea. You'll have to drink it first to use the cup, or find another cup. You also can't mix yucca juice with yucca smoothies.
+7. The same method applies to other drink containers. You can't mix coffee and Blackstrap coffee, nor can you mix tea. You'll have to drink it first to use the cup, or find another cup. You also can't mix yucca juice with yucca smoothies.
 8. Thermal cups, sports bottles, and additional canteens can be found in loot, or at traders.
 9. Bottles found in the world can be picked up, and are needed to craft beer. Bottles are always returned when drinking beer, and are not craftable.
 
@@ -129,7 +109,7 @@ Despair is dynamically affected by various factors, including:
 
  - New **Mutant** zombie variant. Very tough zombies, with regenerative properties, populating the wasteland. 
 
- - All "fatties" (Big Mama, tourist etc.) explode and are filled with a substance that’s irresistible to all zombies. If you are within range when they explode, they’ll cover you in this stuff - and attract other zombies. Cop and vulture vomit also has this effect.
+ - All "fatties" (Big Mama, tourist, etc.) explode and are filled with a substance that’s irresistible to all zombies. If you are within range when they explode, they’ll cover you in this stuff - and attract other zombies. Cop and vulture vomit also have this effect.
 
 
 ## FOOD/FARMING
@@ -146,11 +126,11 @@ Despair is dynamically affected by various factors, including:
 
  - Wild plants can be picked up - press ‘E’ by default to pick them up. Picking up crops now respects Living off the Land bonuses, as well as equipped Farmer gear.
 
- - New plant - lavender. Purple flower found growing in the wild and in some POIs. Seeds can be crafted from lavender flowers, no unlock required. Lavender flowers can be found in loot and trader stock, and Lavender seeds in trader stock.
+ - New plant - lavender. Purple flower found growing in the wild and in some POIs. Seeds can be crafted from lavender flowers; no unlock required. Lavender flowers can be found in loot and trader stock, and Lavender seeds in trader stock.
 
  - All plants and crops in POIs are dead, *except* the Wasteland, where some corn has mutated into Super Corn. For a plentiful supply of crops, you'll need to grow your own.
 
- - Wellness. Your player's max health and stamina is directly affected by the food and drink you consume. The better the food or drink, the more your max health and increase. Conversely, receiving critical injuries or debuffs will lower your wellness.
+ - Wellness. Your player's max health and stamina is directly affected by the food and drink you consume. The better the food or drink, the more your max health increases. Conversely, receiving critical injuries or debuffs will lower your wellness.
 
  - Hobo Stew requires canned cat food or dog food.
 
@@ -163,7 +143,7 @@ Despair is dynamically affected by various factors, including:
 
  - All tool and weapon skills are now governed by action skills.
 
- - All attribute masteries have been removed, and some skills from books, like Bar Brawling, have been re-worked.
+ - All attribute masteries have been removed, and some skills from books, like Bar Brawling, have been reworked.
  
  - **Magazines have been COMPLETELY removed and replaced with Research Papers. These papers allow you to unlock crafting items and levels in any order you please, as long as you have enough.**
 **Research papers are mostly found in zombie corpse loot, and everywhere magazines and books would usually be found, plus a few other places too.**
@@ -172,7 +152,7 @@ Despair is dynamically affected by various factors, including:
 
 ## RESOURCES
 
- - Trees no longer give wood, they give wood logs, scraps, and branches. Logs can be placed and then chopped with an axe for wood, or use the sawmill to do it quicker and better.
+ - Trees no longer give wood; they give wood logs, scraps, and branches. Logs can be placed and then chopped with an axe for wood, or use the sawmill to do it quicker and better.
 
  - Primitive weapons and ammo are now made from wood scraps, branches, plant fibres, and/or stone.
 
@@ -186,7 +166,7 @@ Despair is dynamically affected by various factors, including:
 
 ## VEHICLES
 
- - Five new vehicles, a scooter, a dirt bike, a quad bike, a dune buggy, and a semi truck. The semi truck has a craftable trailer mod, which doubles it's inventory capacity.
+ - Five new vehicles: a scooter, a dirt bike, a quad bike, a dune buggy, and a semi truck. The semi truck has a craftable trailer mod, which doubles it's inventory capacity.
 
 
 # Contributors:
