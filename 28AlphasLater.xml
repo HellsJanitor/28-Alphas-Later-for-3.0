@@ -75,18 +75,6 @@ Despair is dynamically affected by various factors, including:
 7. Same method applies to other drinks containers. You can't mix coffee and Blackstrap coffee, nor can you mix tea. You'll have to drink it first to use the cup, or find another cup. You also can't mix yucca juice with yucca smoothies.
 8. Thermal cups, sports bottles, and additional canteens can be found in loot, or at traders.
 9. Bottles found in the world can be picked up, and are needed to craft beer. Bottles are always returned when drinking beer, and are not craftable.
-
-## INVENTORY
-
- - You have a **MAXIMUM** bag capacity of 60 slots, and you start with 30 unencumbered slots unlocked.
- 
- - To increase your inventory capacity, you need to find bag upgrades in the world, which will unlock an additional 10 slots of inventory space per upgrade.
- 
- - You have to use the bag upgrades in the correct order. You cannot unlock the biggest backpack with out first unlocking the big backpack AND the bigger backpack.
-
- - There are schematics to be found or purchased from traders to unlock recipes for crafting the bag upgrades.
-
- - Encumberance works exactly as it does in vanilla - the bag upgrades only unlock *usable* inventory space. You'll still need Pack Mule or pocket mods to reduce encumberance. 
  
  
 ## BLOCKS/WORKSTATIONS
@@ -94,8 +82,6 @@ Despair is dynamically affected by various factors, including:
  - The workbench now has slots for a wrench, hammer, ratchet, impact driver, nail gun, and ammo press. These tools are needed to craft a lot of items, and some items have been moved from inventory crafting to workbench crafting.
 
  - The workbench ammo press tool is required for crafting ammunition.
-
- - The workbench now has its 'combine' function restored. Combine identical items in your workbench to repair them, and if they're durable enough, improve their quality. Remove mods from items before combining so as not to lose them.
 
  - The cement mixer now requires gasoline to work.
 
@@ -118,8 +104,7 @@ Despair is dynamically affected by various factors, including:
 
  - Despair medication (Lavender, St. John’s Wort and Lithium) can be found in medical loot, and in trader stock. Lavender oil can be crafted from lavender flowers and used to treat despair.
 
- - Insulated liner and cooling mesh mods for armour are back. Armour has very little weather protection now, so for permanent resistance to hot and cold, these armour mods will be essential.
-You can also use the Well Insulated perk, or temporarily use coffee and Blackstrap coffee to keep you warm, and yucca juice and yucca smoothies to keep you cool.
+ - You can use the Well Insulated perk, or temporarily use coffee and Blackstrap coffee to keep you warm, and yucca juice and yucca smoothies to keep you cool.
 
 
 ## ZOMBIES/ENEMIES
@@ -151,7 +136,7 @@ You can also use the Well Insulated perk, or temporarily use coffee and Blackstr
 
  - Farming rework. You need a hoe to till the ground to plant seeds. Use the hoe with *at least* **10** fertiliser **IN YOUR INVENTORY** to upgrade the tilled ground. Fertilized terrain yields the same amount of crops as a farmplot.
 
- - Farm Plots require fertiliser and nails to craft, are crafted in the workbench with a hammer,  and are the same fertile level as fertilised ground.
+ - Farm Plots require fertiliser and nails to craft, and are the same fertile level as fertilised ground.
 
  - Fertiliser is craftable in the cement mixer and chem station, and is in *some* trader stock. It can also be obtained by shovelling pallets of fertilizer bags.
 
@@ -197,8 +182,6 @@ You can also use the Well Insulated perk, or temporarily use coffee and Blackstr
 
 ## VEHICLES
 
- - All vehicles **CANNOT** be picked up once placed - so choose your placement carefully.
-
  - Five new vehicles, a scooter, a dirt bike, a quad bike, a dune buggy, and a semi truck. The semi truck has a craftable trailer mod, which doubles it's inventory capacity.
 
 
@@ -206,15 +189,11 @@ You can also use the Well Insulated perk, or temporarily use coffee and Blackstr
 
 **Particle systems/Unity edits 				- Author: redbeardt**
 
-**60 slot backpack							- Author: Khaine**
-
 **Khelldon Custom Menu 						- Author: Khelldon**
 
 **Logical Loot (xml code)					- Author: izPreBuilt**
 
 **Hybrid Action skills						- Author: JoeSloMo**
-
-**WMMVideoOptions							- Author: w00kien00kie**
 
 **OcbMicroSplat								- Author: OCB Maurice**
 
