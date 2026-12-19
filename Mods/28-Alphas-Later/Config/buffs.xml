@@ -42,16 +42,16 @@
 			
 		<!-- damage modifier for missed headshots -->
 		<!-- <effect_group> -->
-			<!-- <requirement name="HitLocation" body_parts="Torso,LeftUpperArm,RightUpperArm,LeftLowerArm,RightLowerArm,LeftUpperLeg,RightUpperLeg,LeftLowerLeg,RightLowerLeg"/> -->
-			<!-- <requirement name="EntityTagCompare" target="other" tags="walker,feral,radiated,charged,infernal,hazmat,mutated,mutant"/> -->
-			<!-- <requirement name="IsAlive" target="other" tags="walker,feral,radiated,charged,infernal,hazmat,mutated,mutant"/> -->
-			<!-- <passive_effect name="DamageModifier" operation="perc_add" value="-.90"/> -->
+		<!-- <requirement name="HitLocation" body_parts="Torso,LeftUpperArm,RightUpperArm,LeftLowerArm,RightLowerArm,LeftUpperLeg,RightUpperLeg,LeftLowerLeg,RightLowerLeg"/> -->
+		<!-- <requirement name="EntityTagCompare" target="other" tags="walker,feral,radiated,charged,infernal,hazmat,mutated,mutant"/> -->
+		<!-- <requirement name="IsAlive" target="other" tags="walker,feral,radiated,charged,infernal,hazmat,mutated,mutant"/> -->
+		<!-- <passive_effect name="DamageModifier" operation="perc_add" value="-.90"/> -->
 		<!-- </effect_group> -->
 		<!-- <effect_group> -->
-			<!-- <requirement name="HitLocation" body_parts="Head"/> -->
-			<!-- <requirement name="EntityTagCompare" target="other" tags="walker,feral,radiated,charged,infernal,hazmat,mutated,mutant"/> -->
-			<!-- <requirement name="IsAlive" target="other" tags="walker,feral,radiated,charged,infernal,hazmat,mutated,mutant"/> -->
-			<!-- <passive_effect name="DamageModifier" operation="perc_add" value=".1"/> -->
+		<!-- <requirement name="HitLocation" body_parts="Head"/> -->
+		<!-- <requirement name="EntityTagCompare" target="other" tags="walker,feral,radiated,charged,infernal,hazmat,mutated,mutant"/> -->
+		<!-- <requirement name="IsAlive" target="other" tags="walker,feral,radiated,charged,infernal,hazmat,mutated,mutant"/> -->
+		<!-- <passive_effect name="DamageModifier" operation="perc_add" value=".1"/> -->
 		<!-- </effect_group> -->
 		
 		<!-- lower damage for most melee weapons -->
@@ -1727,7 +1727,7 @@
 			</effect_group>
 			
 			<!-- <effect_group> -->
-				<!-- <triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="DespairCounterModifier" operation="set" value="@_lightlevel"/> -->
+			<!-- <triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="DespairCounterModifier" operation="set" value="@_lightlevel"/> -->
 			<!-- </effect_group> -->
 
 			<!-- adjust despair tick rates based on conditional requirements -->
@@ -3382,6 +3382,15 @@
 				<passive_effect name="HealthMax" operation="base_add" value="@wellness"/>
 				<passive_effect name="StaminaMax" operation="base_add" value="@wellness"/>
 			</effect_group>
+			
+			<effect_group>
+				<requirement name="CVarCompare" cvar="HJInitialHealthState" operation="Equals" value="1"/>
+				<requirement name="StatCompareMax" target="self" stat="health" operation="GTE" value="80"/>
+
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyStats" stat="Health" operation="set" value="80"/>
+
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="HJInitialHealthState" operation="set" value="2"/>
+			</effect_group>
 		</buff>
 		
 		<!-- *** buff for wellness from armour -->
@@ -4276,9 +4285,9 @@
 			</effect_group>
 		</buff>
 		
-		<!-- *** water survival rework -->		
+		<!-- *** water survival rework -->
 		<buff name="buffCanteenDrinkMurky" name_key="buffCanteenDrinkMurky" description_key="buffCanteenDrinkMurkyDesc" icon="ui_game_symbol_water" icon_color="154,106,47">
-		<duration value="1"/>
+			<duration value="1"/>
 			
 			<effect_group tiered="false" name="Drink Tier 0">
 				<requirement name="!HasBuff" buff="buffIsOnFire"/>
@@ -4311,26 +4320,19 @@
 
 			<effect_group tiered="false">
 				<requirement name="HasBuff" buff="buffIsOnFire"/>
-					<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffExtinguishFire"/>
+				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffExtinguishFire"/>
 			</effect_group>
 		</buff>
 
 		<buff name="buffCanteenDrinkClean" name_key="buffCanteenDrinkClean" description_key="buffCanteenDrinkCleanDesc" icon="ui_game_symbol_water" icon_color="47,140,255">
-		<duration value="1"/>			
+			<duration value="1"/>
 			
-			<effect_group tiered="false" name="Drink Tier 0">
+			<effect_group tiered="false" name="Drink Tier 0/1">
 				<requirement name="!HasBuff" buff="buffIsOnFire"/>
 
-				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$waterAmountAdd" operation="add" value="20"/>
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="$waterAmountAdd" operation="add" value="20"/>
 				<display_value name="dStaminaRegen" value=".15"/>
-				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffProcessConsumables"/>
-				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar=".DiseaseRoll" operation="set" value="5"/>
-				<display_value name="dDysenteryRisk" value=".05"/>
-				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar=".DiseaseRoll" operation="add" value="@$MetabolismResist"/>
-				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffDysenteryCatchDrink">
-					<requirement name="RandomRoll" seed_type="Random" min_max="1,100" operation="LTE" value="@.DiseaseRoll"/>
-					<requirement name="!HasBuff" buff="buffHelmetPurifierActive"/>
-				</triggered_effect>
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffProcessConsumables"/>
 			</effect_group>
 
 			<effect_group tiered="false">
@@ -4340,31 +4342,31 @@
 		</buff>
 
 		<buff name="buffCanteenDrinkPure" name_key="buffCanteenDrinkPure" description_key="buffCanteenDrinkPureDesc" icon="ui_game_symbol_water" icon_color="127,234,255">
-		<duration value="1"/>
+			<duration value="1"/>
 		
 			<effect_group tiered="false" name="Drink Tier Found">
 				<requirement name="!HasBuff" buff="buffIsOnFire"/>
-					<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$waterAmountAdd" operation="add" value="60"/>
-					<display_value name="dStaminaRegen" value=".15"/>
-					<display_value name="dEfficientDigestion" value=".15"/>
-					<display_value name="dDuration" value="360"/>
-					<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffRedTeaDuration" operation="add" value="363"/>
-					<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffRedTeaDuration" operation="set" value="1083">
-						<requirement name="CVarCompare" cvar="$buffRedTeaDuration" operation="GT" value="1083"/></triggered_effect>
-					<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffProcessConsumables,buffRedTea"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$waterAmountAdd" operation="add" value="60"/>
+				<display_value name="dStaminaRegen" value=".15"/>
+				<display_value name="dEfficientDigestion" value=".15"/>
+				<display_value name="dDuration" value="360"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffRedTeaDuration" operation="add" value="363"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffRedTeaDuration" operation="set" value="1083">
+					<requirement name="CVarCompare" cvar="$buffRedTeaDuration" operation="GT" value="1083"/></triggered_effect>
+				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffProcessConsumables,buffRedTea"/>
 
-					<display_value name="dCureDysentery" value=".2"/>
-					<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffDysenteryAddCurePerc" operation="add" value="20"/>
-					<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffDysenteryAddCure"/>
+				<display_value name="dCureDysentery" value=".2"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffDysenteryAddCurePerc" operation="add" value="20"/>
+				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffDysenteryAddCure"/>
 					
-					<display_value name="dCureDespair" value=".02"/>
-					<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffDespairAddCurePerc" operation="add" value="2"/>
-					<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffDespairAddCure"/>
+				<display_value name="dCureDespair" value=".02"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffDespairAddCurePerc" operation="add" value="2"/>
+				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffDespairAddCure"/>
 			</effect_group>
 
 			<effect_group tiered="false">
 				<requirement name="HasBuff" buff="buffIsOnFire"/>
-					<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffExtinguishFire"/>
+				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffExtinguishFire"/>
 			</effect_group>
 		</buff>
 		
@@ -4389,31 +4391,31 @@
 			
 			<effect_group tiered="false">
 				<requirement name="HasBuff" buff="buffIsOnFire"/>
-					<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffExtinguishFire"/>
+				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffExtinguishFire"/>
 			</effect_group>
 		</buff>
 		
 		<buff name="buffFlaskDrinkGoldenrodTea" name_key="buffFlaskDrinkGoldenrodTea" description_key="buffFlaskDrinkGoldenrodTeaDesc" icon="ui_game_symbol_tea">
-			<duration value="1"/>			
+			<duration value="1"/>
 			
 			<effect_group tiered="false" name="Drink Tier 1">
 				<requirement name="!HasBuff" buff="buffIsOnFire"/>
-					<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$waterAmountAdd" operation="add" value="24"/>
-					<display_value name="dStaminaRegen" value=".15"/>
-					<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffProcessConsumables"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$waterAmountAdd" operation="add" value="24"/>
+				<display_value name="dStaminaRegen" value=".15"/>
+				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffProcessConsumables"/>
 
-					<display_value name="dCureDysentery" value=".2"/>
-					<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffDysenteryAddCurePerc" operation="add" value="20"/>
-					<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffDysenteryAddCure"/>
+				<display_value name="dCureDysentery" value=".2"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffDysenteryAddCurePerc" operation="add" value="20"/>
+				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffDysenteryAddCure"/>
 					
-					<display_value name="dCureDespair" value=".005"/>
-					<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffDespairAddCurePerc" operation="add" value="0.5"/>
-					<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffDespairAddCure"/>
+				<display_value name="dCureDespair" value=".005"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffDespairAddCurePerc" operation="add" value="0.5"/>
+				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffDespairAddCure"/>
 			</effect_group>
 
 			<effect_group tiered="false">
 				<requirement name="HasBuff" buff="buffIsOnFire"/>
-					<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffExtinguishFire"/>
+				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffExtinguishFire"/>
 			</effect_group>
 		</buff>
 		
@@ -4427,97 +4429,97 @@
 			
 			<effect_group tiered="false" name="Drink Tier 1">
 				<requirement name="!HasBuff" buff="buffIsOnFire"/>
-					<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$waterAmountAdd" operation="add" value="24"/>
-					<display_value name="dStaminaRegen" value=".15"/>
-					<display_value name="dEfficientDigestion" value=".15"/>
-					<display_value name="dDuration" value="360"/>
-					<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffRedTeaDuration" operation="add" value="363"/>
-					<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffRedTeaDuration" operation="set" value="1083">
-						<requirement name="CVarCompare" cvar="$buffRedTeaDuration" operation="GT" value="1083"/></triggered_effect>
-					<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffProcessConsumables,buffRedTea"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$waterAmountAdd" operation="add" value="24"/>
+				<display_value name="dStaminaRegen" value=".15"/>
+				<display_value name="dEfficientDigestion" value=".15"/>
+				<display_value name="dDuration" value="360"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffRedTeaDuration" operation="add" value="363"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffRedTeaDuration" operation="set" value="1083">
+					<requirement name="CVarCompare" cvar="$buffRedTeaDuration" operation="GT" value="1083"/></triggered_effect>
+				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffProcessConsumables,buffRedTea"/>
 					
-					<display_value name="dCureDespair" value=".005"/>
-					<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffDespairAddCurePerc" operation="add" value="0.5"/>
-					<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffDespairAddCure"/>
+				<display_value name="dCureDespair" value=".005"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffDespairAddCurePerc" operation="add" value="0.5"/>
+				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffDespairAddCure"/>
 			</effect_group>
 
 			<effect_group tiered="false">
 				<requirement name="HasBuff" buff="buffIsOnFire"/>
-					<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffExtinguishFire"/>
+				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffExtinguishFire"/>
 			</effect_group>
 		</buff>
 		
 		<buff name="buffSportsBottleDrinkYuccaJuice" name_key="buffSportsBottleDrinkYuccaJuice" description_key="buffSportsBottleDrinkYuccaJuiceDesc" icon="ui_game_symbol_yucca">
-			<duration value="1"/>		
+			<duration value="1"/>
 			
 			<effect_group tiered="false" name="Drink Tier 0/1">
 				<requirement name="!HasBuff" buff="buffIsOnFire"/>
-					<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$waterAmountAdd" operation="add" value="34"/>
-					<display_value name="dStaminaRegen" value=".15"/>
-					<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffProcessConsumables"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$waterAmountAdd" operation="add" value="34"/>
+				<display_value name="dStaminaRegen" value=".15"/>
+				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffProcessConsumables"/>
 					
-					<display_value name="dCureDespair" value=".005"/>
-					<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffDespairAddCurePerc" operation="add" value="0.5"/>
-					<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffDespairAddCure"/>
+				<display_value name="dCureDespair" value=".005"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffDespairAddCurePerc" operation="add" value="0.5"/>
+				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffDespairAddCure"/>
 			</effect_group>
 
 			<effect_group tiered="false">
 				<requirement name="HasBuff" buff="buffIsOnFire"/>
-					<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffExtinguishFire"/>
+				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffExtinguishFire"/>
 			</effect_group>
 		</buff>
 		
 		<buff name="buffFlaskDrinkBlackstrapCoffee" name_key="buffFlaskDrinkBlackstrapCoffee" description_key="buffFlaskDrinkBlackstrapCoffeeDesc" icon="ui_game_symbol_coffee">
-			<duration value="1"/>			
+			<duration value="1"/>
 			
 			<effect_group tiered="false" name="Drink Tier Found">
 				<requirement name="!HasBuff" buff="buffIsOnFire"/>
-					<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$waterAmountAdd" operation="add" value="24"/>
-					<display_value name="dStaminaRegen" value=".25"/>
-					<display_value name="dHypothermalResist" value="10"/>
-					<display_value name="dDuration" value="360"/>
-					<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffCoffeeBSDuration" operation="add" value="363"/>
-					<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffCoffeeBSDuration" operation="set" value="1083">
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$waterAmountAdd" operation="add" value="24"/>
+				<display_value name="dStaminaRegen" value=".25"/>
+				<display_value name="dHypothermalResist" value="10"/>
+				<display_value name="dDuration" value="360"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffCoffeeBSDuration" operation="add" value="363"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffCoffeeBSDuration" operation="set" value="1083">
 					<requirement name="CVarCompare" cvar="$buffCoffeeBSDuration" operation="GT" value="1083"/></triggered_effect>
-					<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffProcessConsumables,buffBlackStrapCoffee"/>
+				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffProcessConsumables,buffBlackStrapCoffee"/>
 					
-					<display_value name="dCureDespair" value=".02"/>
-					<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffDespairAddCurePerc" operation="add" value="2"/>
-					<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffDespairAddCure"/>
+				<display_value name="dCureDespair" value=".02"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffDespairAddCurePerc" operation="add" value="2"/>
+				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffDespairAddCure"/>
 			</effect_group>
 
 			<effect_group tiered="false">
 				<requirement name="HasBuff" buff="buffIsOnFire"/>
-					<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffExtinguishFire"/>
+				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffExtinguishFire"/>
 			</effect_group>
 		</buff>
 		
 		<buff name="buffSportsBottleDrinkYuccaSmoothie" name_key="buffSportsBottleDrinkYuccaSmoothie" description_key="buffSportsBottleDrinkYuccaSmoothieDesc" icon="ui_game_symbol_yucca">
-			<duration value="1"/>			
+			<duration value="1"/>
 			
 			<effect_group tiered="false" name="Drink Tier 3">
 				<requirement name="!HasBuff" buff="buffIsOnFire"/>
-					<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="22"/>
-					<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="foodHealthAmount" operation="add" value="11"/>
-					<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="foodHealthFarmer" operation="set" value="11">
-						<requirement name="HasBuff" buff="buffFarmerSetBonus"/></triggered_effect>
-					<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$waterAmountAdd" operation="add" value="78"/>
-					<display_value name="dStaminaRegen" value=".15"/>
-					<display_value name="dHyperthermalResist" value="10"/>
-					<display_value name="dDuration" value="360"/>
-					<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffYuccaJuiceSmoothieDuration" operation="add" value="363"/>
-					<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffYuccaJuiceSmoothieDuration" operation="set" value="2703">
-						<requirement name="CVarCompare" cvar="$buffYuccaJuiceSmoothieDuration" operation="GT" value="2703"/></triggered_effect>
-					<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffProcessConsumables,buffYuccaJuiceSmoothie"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$foodAmountAdd" operation="add" value="22"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="foodHealthAmount" operation="add" value="11"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="foodHealthFarmer" operation="set" value="11">
+					<requirement name="HasBuff" buff="buffFarmerSetBonus"/></triggered_effect>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$waterAmountAdd" operation="add" value="78"/>
+				<display_value name="dStaminaRegen" value=".15"/>
+				<display_value name="dHyperthermalResist" value="10"/>
+				<display_value name="dDuration" value="360"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffYuccaJuiceSmoothieDuration" operation="add" value="363"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffYuccaJuiceSmoothieDuration" operation="set" value="2703">
+					<requirement name="CVarCompare" cvar="$buffYuccaJuiceSmoothieDuration" operation="GT" value="2703"/></triggered_effect>
+				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffProcessConsumables,buffYuccaJuiceSmoothie"/>
 					
-					<display_value name="dCureDespair" value=".02"/>
-					<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffDespairAddCurePerc" operation="add" value="2"/>
-					<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffDespairAddCure"/>
+				<display_value name="dCureDespair" value=".02"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffDespairAddCurePerc" operation="add" value="2"/>
+				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffDespairAddCure"/>
 			</effect_group>
 
 			<effect_group tiered="false">
 				<requirement name="HasBuff" buff="buffIsOnFire"/>
-					<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffExtinguishFire"/>
+				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffExtinguishFire"/>
 			</effect_group>
 		</buff>
 	

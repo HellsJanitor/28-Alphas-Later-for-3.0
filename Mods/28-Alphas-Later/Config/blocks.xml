@@ -704,6 +704,7 @@
 		<!-- *** medicine cabinet added to cabinet shape helper -->
 		<block name="cntMedicineCabinetPlayer">
 			<property name="CreativeMode" value="Player"/>
+			<property name="Class" value="CompositeTileEntity"/>
 			<property class="CompositeFeatures">
 				<property class="TEFeatureStorage">
 					<property name="LootList" value="playerWoodWritableStorage"/>

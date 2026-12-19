@@ -38,14 +38,14 @@
 	
 	<!-- *** coffee flask and sports bottle -->
 	<append xpath="/lootcontainers/lootgroup[@name='groupShamwayShelves02']">
-		<item name="toolInsulatedFlask" count="1" loot_prob_template="veryLow"/>
-		<item name="toolSportsBottle" count="1" loot_prob_template="veryLow"/>
+		<item name="toolInsulatedFlask" count="1" loot_prob_template="lower"/>
+		<item name="toolSportsBottle" count="1" loot_prob_template="lower"/>
 	</append>
 	
 	<append xpath="/lootcontainers/lootgroup[@name='groupCupboard02']">
-		<item name="toolCanteen" count="1" loot_prob_template="extremelyLow"/>
-		<item name="toolInsulatedFlask" count="1" loot_prob_template="extremelyLow"/>
-		<item name="toolSportsBottle" count="1" loot_prob_template="extremelyLow"/>
+		<item name="toolCanteen" count="1" loot_prob_template="veryLow"/>
+		<item name="toolInsulatedFlask" count="1" loot_prob_template="veryLow"/>
+		<item name="toolSportsBottle" count="1" loot_prob_template="veryLow"/>
 	</append>
 	
 	<!-- *** adds cotton seeds to loot -->

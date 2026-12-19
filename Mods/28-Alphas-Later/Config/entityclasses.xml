@@ -3,12 +3,21 @@
 	<set xpath="/entity_classes/entity_class[@name='playerMale']/effect_group/passive_effect[@name='HealthMax']/@value">40</set>
 	<set xpath="/entity_classes/entity_class[@name='playerMale']/effect_group/passive_effect[@name='StaminaMax']/@value">40</set>
 	
+	<!-- *** Initialise health on first player spawn -->
+	<append xpath="/entity_classes/entity_class[@name='playerMale']">
+		<effect_group>
+			<triggered_effect trigger="onSelfFirstSpawn" action="ModifyCVar" target="self" cvar="HJInitialHealthState" operation="set" value="1">
+				<requirement name="CVarCompare" cvar="HJInitialHealthState" operation="Equals" value="0"/>
+			</triggered_effect>
+		</effect_group>
+	</append>
+	
 	<!-- *** smell trigger -->
 	<append xpath="entity_classes/entity_class[@name='playerMale']">
 		<effect_group>
 			<triggered_effect trigger="onSelfEnteredGame" action="AddBuff" target="self" buff="buffAddHeatTrigger"/>
 		</effect_group>
-	</append>	
+	</append>
 	
 	<!-- *** test loot bag -->
 	<!-- <set xpath="/entity_classes/entity_class[starts-with(@name,'EntityLootContainer')]/property[@name='Mesh']/@value">#@modfolder:Resources/humanGoreLoot.unity3d?humanSkeletonGorePrefab</set> -->
@@ -20,73 +29,73 @@
 	<!-- (starts-with(@name,'zombieDarlene')) or -->
 	<!-- (starts-with(@name,'zombieScreamer')) -->
 	<!-- ]"> -->
-		<!--<property name="LootDropProb" value="0"/>-->
-		<!-- <property name="LootListOnDeath" value="zPackNormalCorpse"/> -->
-		<!--<property name="CorpseBlock" value="goreHumanSkull"/>-->
-		<!--<property name="CorpseBlockChance" value=".1"/>-->		
-		<!-- <property name="TimeStayAfterDeath" value="3600"/> -->
+	<!--<property name="LootDropProb" value="0"/>-->
+	<!-- <property name="LootListOnDeath" value="zPackNormalCorpse"/> -->
+	<!--<property name="CorpseBlock" value="goreHumanSkull"/>-->
+	<!--<property name="CorpseBlockChance" value=".1"/>-->
+	<!-- <property name="TimeStayAfterDeath" value="3600"/> -->
 
-		<!-- <property name="LootDropEntityClass" value="EntityLootContainerRegular"/> -->
-		<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBag"/> -->
-		<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
-		<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
-		<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
+	<!-- <property name="LootDropEntityClass" value="EntityLootContainerRegular"/> -->
+	<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBag"/> -->
+	<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
+	<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
+	<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
 	<!-- </append> -->
 	
 	<!-- <append xpath="/entity_classes/entity_class[starts-with(@name,'zombiePartyGirl')]"> -->
-		<!-- <property name="LootDropEntityClass" value="EntityLootContainerRegular"/> -->
-		<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagPartyGirl"/> -->
-		<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
-		<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
-		<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
+	<!-- <property name="LootDropEntityClass" value="EntityLootContainerRegular"/> -->
+	<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagPartyGirl"/> -->
+	<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
+	<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
+	<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
 	<!-- </append> -->
 	
 	<!-- <append xpath="/entity_classes/entity_class[starts-with(@name,'zombieNurse')]"> -->
-		<!-- <property name="LootDropEntityClass" value="EntityLootContainerNurse"/> -->
-		<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagNurse"/> -->
-		<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
-		<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
-		<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
+	<!-- <property name="LootDropEntityClass" value="EntityLootContainerNurse"/> -->
+	<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagNurse"/> -->
+	<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
+	<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
+	<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
 	<!-- </append> -->
 	
 	<!-- <append xpath="/entity_classes/entity_class[starts-with(@name,'zombieLab')]"> -->
-		<!-- <property name="LootDropEntityClass" value="EntityLootContainerLab"/> -->
-		<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagLab"/> -->
-		<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
-		<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
-		<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
+	<!-- <property name="LootDropEntityClass" value="EntityLootContainerLab"/> -->
+	<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagLab"/> -->
+	<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
+	<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
+	<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
 	<!-- </append> -->
 	
 	<!-- <append xpath="/entity_classes/entity_class[starts-with(@name,'zombieUtilityWorker')]"> -->
-		<!-- <property name="LootDropEntityClass" value="EntityLootContainerRegular"/> -->
-		<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagUtility"/> -->
-		<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
-		<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
-		<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
+	<!-- <property name="LootDropEntityClass" value="EntityLootContainerRegular"/> -->
+	<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagUtility"/> -->
+	<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
+	<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
+	<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
 	<!-- </append> -->
 	
 	<!-- <append xpath="/entity_classes/entity_class[starts-with(@name,'zombieJanitor')]"> -->
-		<!-- <property name="LootDropEntityClass" value="EntityLootContainerRegular"/> -->
-		<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagUtility"/> -->
-		<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
-		<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
-		<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
+	<!-- <property name="LootDropEntityClass" value="EntityLootContainerRegular"/> -->
+	<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagUtility"/> -->
+	<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
+	<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
+	<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
 	<!-- </append> -->
 	
 	<!-- <append xpath="/entity_classes/entity_class[starts-with(@name,'zombieMaleHazmat')]"> -->
-		<!-- <property name="LootDropEntityClass" value="EntityLootContainerRegular"/> -->
-		<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagHazmat"/> -->
-		<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
-		<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
-		<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
+	<!-- <property name="LootDropEntityClass" value="EntityLootContainerRegular"/> -->
+	<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagHazmat"/> -->
+	<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
+	<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
+	<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
 	<!-- </append> -->
 	
 	<!-- <append xpath="/entity_classes/entity_class[starts-with(@name,'zombieBusinessMan')]"> -->
-		<!-- <property name="LootDropEntityClass" value="EntityLootContainerRegular"/> -->
-		<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagBusinessman"/> -->
-		<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
-		<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
-		<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
+	<!-- <property name="LootDropEntityClass" value="EntityLootContainerRegular"/> -->
+	<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagBusinessman"/> -->
+	<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
+	<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
+	<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
 	<!-- </append> -->
 	
 	<!-- <append xpath="/entity_classes/entity_class -->
@@ -101,102 +110,102 @@
 	<!-- (starts-with(@name,'zombieYo')) or -->
 	<!-- (starts-with(@name,'zombieSteveCrawler')) -->
 	<!-- ]"> -->
-		<!-- <property name="LootDropEntityClass" value="EntityLootContainerRegular"/> -->
-		<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBag"/> -->
-		<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
-		<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
-		<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
+	<!-- <property name="LootDropEntityClass" value="EntityLootContainerRegular"/> -->
+	<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBag"/> -->
+	<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
+	<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
+	<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
 	<!-- </append> -->
 	
 	<!-- <append xpath="/entity_classes/entity_class[starts-with(@name,'zombieRancher')]"> -->
-		<!-- <property name="LootDropEntityClass" value="EntityLootContainerRegular,1,EntityLootContainerPlague,1"/> -->
-		<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagStrong"/> -->
-		<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
-		<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
-		<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
+	<!-- <property name="LootDropEntityClass" value="EntityLootContainerRegular,1,EntityLootContainerPlague,1"/> -->
+	<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagStrong"/> -->
+	<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
+	<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
+	<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
 	<!-- </append> -->
 	
 	<!-- <append xpath="/entity_classes/entity_class[starts-with(@name,'zombieChuck')]"> -->
-		<!-- <property name="LootDropEntityClass" value="EntityLootContainerStrong"/> -->
-		<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagStrong"/> -->
-		<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
-		<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
-		<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
+	<!-- <property name="LootDropEntityClass" value="EntityLootContainerStrong"/> -->
+	<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagStrong"/> -->
+	<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
+	<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
+	<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
 	<!-- </append> -->
 	
 	<!-- <append xpath="/entity_classes/entity_class -->
 	<!-- [starts-with(@name,'zombieFemaleFat') or -->
 	<!-- (starts-with(@name,'zombieMutated')) -->
 	<!-- ]"> -->
-		<!-- <property name="LootDropEntityClass" value="EntityLootContainerStrong"/> -->
-		<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagStrong"/> -->
-		<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
-		<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
-		<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
+	<!-- <property name="LootDropEntityClass" value="EntityLootContainerStrong"/> -->
+	<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagStrong"/> -->
+	<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
+	<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
+	<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
 	<!-- </append> -->
 	
 	<!-- <append xpath="/entity_classes/entity_class[starts-with(@name,'zombieFatHawaiian') or (starts-with(@name,'zombieBowler'))]"> -->
-		<!-- <property name="LootDropEntityClass" value="EntityLootContainerStrong"/> -->
-		<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagTourist"/> -->
-		<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
-		<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
-		<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
+	<!-- <property name="LootDropEntityClass" value="EntityLootContainerStrong"/> -->
+	<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagTourist"/> -->
+	<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
+	<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
+	<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
 	<!-- </append> -->
 	
 	<!-- <append xpath="/entity_classes/entity_class[starts-with(@name,'zombieFatCop')]"> -->
-		<!-- <property name="LootDropEntityClass" value="EntityLootContainerStrong"/> -->
-		<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagFatCop"/> -->
-		<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
-		<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
-		<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
+	<!-- <property name="LootDropEntityClass" value="EntityLootContainerStrong"/> -->
+	<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagFatCop"/> -->
+	<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
+	<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
+	<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
 	<!-- </append> -->
 	
 	<!-- <append xpath="/entity_classes/entity_class[starts-with(@name,'zombieLumberjack')]"> -->
-		<!-- <property name="LootDropEntityClass" value="EntityLootContainerRegular"/> -->
-		<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagLumberjack"/> -->
-		<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
-		<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
-		<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
+	<!-- <property name="LootDropEntityClass" value="EntityLootContainerRegular"/> -->
+	<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagLumberjack"/> -->
+	<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
+	<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
+	<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
 	<!-- </append> -->
 	
 	<!-- <append xpath="/entity_classes/entity_class[starts-with(@name,'zombieBiker')]"> -->
-		<!-- <property name="LootDropEntityClass" value="EntityLootContainerRegular"/> -->
-		<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagBiker"/> -->
-		<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
-		<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
-		<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
+	<!-- <property name="LootDropEntityClass" value="EntityLootContainerRegular"/> -->
+	<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagBiker"/> -->
+	<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
+	<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
+	<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
 	<!-- </append> -->
 	
 	<!-- <append xpath="/entity_classes/entity_class[starts-with(@name,'zombieSkateboarder')]"> -->
-		<!-- <property name="LootDropEntityClass" value="EntityLootContainerRegular"/> -->
-		<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagThug"/> -->
-		<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
-		<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
-		<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
+	<!-- <property name="LootDropEntityClass" value="EntityLootContainerRegular"/> -->
+	<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagThug"/> -->
+	<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
+	<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
+	<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
 	<!-- </append> -->
 	
 	<!-- <append xpath="/entity_classes/entity_class[starts-with(@name,'zombieSoldier')]"> -->
-		<!-- <property name="LootDropEntityClass" value="EntityLootContainerStrong"/> -->
-		<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagSoldier"/> -->
-		<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
-		<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
-		<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
+	<!-- <property name="LootDropEntityClass" value="EntityLootContainerStrong"/> -->
+	<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagSoldier"/> -->
+	<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
+	<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
+	<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
 	<!-- </append> -->
 	
 	<!-- <append xpath="/entity_classes/entity_class[starts-with(@name,'zombieWight')]"> -->
-		<!-- <property name="LootDropEntityClass" value="EntityLootContainerStrong"/> -->
-		<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagBoss"/> -->
-		<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
-		<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
-		<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
+	<!-- <property name="LootDropEntityClass" value="EntityLootContainerStrong"/> -->
+	<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagBoss"/> -->
+	<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
+	<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
+	<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
 	<!-- </append> -->
 	
 	<!-- <append xpath="/entity_classes/entity_class[starts-with(@name,'zombieDemolition')]"> -->
-		<!-- <property name="LootDropEntityClass" value="EntityLootContainerBoss"/> -->
-		<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagBoss"/> -->
-		<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
-		<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
-		<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
+	<!-- <property name="LootDropEntityClass" value="EntityLootContainerBoss"/> -->
+	<!-- <property name="HJCorpseLootDropEntityClass" value="cntZPackExternalCorpseBagBoss"/> -->
+	<!-- <property name="HJCorpseLootDropProb" value="1"/> -->
+	<!-- <property name="HJCorpseLootDropScale" value="1.0"/> -->
+	<!-- <property name="HJCorpseLootDropSound" value="zpack_spawn"/> -->
 	<!-- </append> -->
 	
 	<!-- *** Boomer zombie buff -->
@@ -253,23 +262,23 @@
 	
 	<!-- *** custom health values for new zombies -->
 	<append xpath="/entity_classes/replace_passive_effect">
-		<property name="healthRotten" 					value="80"/>
-		<property name="healthRottenTough" 				value="150"/>
-		<property name="healthRottenStrong" 			value="200"/>
+		<property name="healthRotten" value="80"/>
+		<property name="healthRottenTough" value="150"/>
+		<property name="healthRottenStrong" value="200"/>
 		
-		<property name="healthWeakened" 				value="110"/>
-		<property name="healthWeakenedTough" 			value="220"/>
-		<property name="healthWeakenedStrong" 			value="300"/>
+		<property name="healthWeakened" value="110"/>
+		<property name="healthWeakenedTough" value="220"/>
+		<property name="healthWeakenedStrong" value="300"/>
 		
-		<property name="healthDesert" 					value="130"/>
-		<property name="healthDesertTough" 				value="200"/>
-		<property name="healthDesertStrong" 			value="250"/>
+		<property name="healthDesert" value="130"/>
+		<property name="healthDesertTough" value="200"/>
+		<property name="healthDesertStrong" value="250"/>
 		
-		<property name="healthSnow" 					value="125"/>
-		<property name="healthSnowTough" 				value="230"/>
-		<property name="healthSnowStrong" 				value="350"/>
+		<property name="healthSnow" value="125"/>
+		<property name="healthSnowTough" value="230"/>
+		<property name="healthSnowStrong" value="350"/>
 		
-		<property name="healthMutant" 					value="1500"/>
+		<property name="healthMutant" value="1500"/>
 	</append>
 	
 	<!-- *** AOE Despair -->
@@ -305,15 +314,15 @@
 	<insertafter xpath="//entity_class[starts-with (@name,'zombieFemaleFat')]//property[@name='HasDeathAnim']">
 		
 		<property name="SoundExplodeWarn" value="hulkexplodewarning"/>
-			<property class="Explosion">
+		<property class="Explosion">
 			<property name="ParticleIndex" value="100"/>
 			<property name="RadiusBlocks" value="5"/>
 			<property name="RadiusEntities" value="6"/>
 			<property name="BlockDamage" value="500"/>
 			<property name="EntityDamage" value="150"/>
-				<property class="DamageBonus">
-					<property name="earth" value="0"/>
-				</property>
+			<property class="DamageBonus">
+				<property name="earth" value="0"/>
+			</property>
 		</property>
 	</insertafter>
 	
@@ -323,15 +332,15 @@
 	<insertafter xpath="//entity_class[starts-with (@name,'zombieFatHawaiian')]//property[@name='HasDeathAnim']">
 		
 		<property name="SoundExplodeWarn" value="hulkexplodewarning"/>
-			<property class="Explosion">
+		<property class="Explosion">
 			<property name="ParticleIndex" value="101"/>
 			<property name="RadiusBlocks" value="5"/>
 			<property name="RadiusEntities" value="6"/>
 			<property name="BlockDamage" value="500"/>
 			<property name="EntityDamage" value="150"/>
-				<property class="DamageBonus">
-					<property name="earth" value="0"/>
-				</property>
+			<property class="DamageBonus">
+				<property name="earth" value="0"/>
+			</property>
 		</property>
 	</insertafter>
 	
@@ -341,15 +350,15 @@
 	<insertafter xpath="//entity_class[starts-with (@name,'zombieBowler')]//property[@name='HasDeathAnim']">
 		
 		<property name="SoundExplodeWarn" value="hulkexplodewarning"/>
-			<property class="Explosion">
+		<property class="Explosion">
 			<property name="ParticleIndex" value="101"/>
 			<property name="RadiusBlocks" value="5"/>
 			<property name="RadiusEntities" value="6"/>
 			<property name="BlockDamage" value="500"/>
 			<property name="EntityDamage" value="150"/>
-				<property class="DamageBonus">
-					<property name="earth" value="0"/>
-				</property>
+			<property class="DamageBonus">
+				<property name="earth" value="0"/>
+			</property>
 		</property>
 	</insertafter>
 	
@@ -832,15 +841,15 @@
 			<!-- <property name="MatColor" value="rotten"/> -->
 			<property name="SoundExplodeWarn" value="hulkexplodewarning"/>
 			<property class="Explosion">
-			<property name="ParticleIndex" value="100"/>
-			<property name="RadiusBlocks" value="5"/>
-			<property name="RadiusEntities" value="6"/>
-			<property name="BlockDamage" value="500"/>
-			<property name="EntityDamage" value="150"/>
+				<property name="ParticleIndex" value="100"/>
+				<property name="RadiusBlocks" value="5"/>
+				<property name="RadiusEntities" value="6"/>
+				<property name="BlockDamage" value="500"/>
+				<property name="EntityDamage" value="150"/>
 				<property class="DamageBonus">
 					<property name="earth" value="0"/>
 				</property>
-		</property>
+			</property>
 			
 			<property name="DismemberTag_L_HeadGore" value="Bigmama/Blade/Head;Bigmama/Blunt/Head" data="type=blade+target=neck+atp=true+detach=true;type=blunt+target=neck+atp=true"/>
 			<property name="DismemberTag_L_LeftLowerArmGore" value="Bigmama/Blade/LeftLowerArm" data="type=blade+target=leftforearmroll+atp=true+detach=true+mask=true"/>
@@ -873,15 +882,15 @@
 			<!-- <property name="MatColor" value="rotten"/> -->
 			<property name="SoundExplodeWarn" value="hulkexplodewarning"/>
 			<property class="Explosion">
-			<property name="ParticleIndex" value="101"/>
-			<property name="RadiusBlocks" value="5"/>
-			<property name="RadiusEntities" value="6"/>
-			<property name="BlockDamage" value="500"/>
-			<property name="EntityDamage" value="150"/>
+				<property name="ParticleIndex" value="101"/>
+				<property name="RadiusBlocks" value="5"/>
+				<property name="RadiusEntities" value="6"/>
+				<property name="BlockDamage" value="500"/>
+				<property name="EntityDamage" value="150"/>
 				<property class="DamageBonus">
 					<property name="earth" value="0"/>
 				</property>
-		</property>
+			</property>
 			
 			<property name="DismemberTag_L_HeadGore"/>
 			<property name="DismemberTag_L_LeftLowerArmGore"/>
@@ -914,15 +923,15 @@
 			<!-- <property name="MatColor" value="rotten"/> -->
 			<property name="SoundExplodeWarn" value="hulkexplodewarning"/>
 			<property class="Explosion">
-			<property name="ParticleIndex" value="101"/>
-			<property name="RadiusBlocks" value="5"/>
-			<property name="RadiusEntities" value="6"/>
-			<property name="BlockDamage" value="500"/>
-			<property name="EntityDamage" value="150"/>
+				<property name="ParticleIndex" value="101"/>
+				<property name="RadiusBlocks" value="5"/>
+				<property name="RadiusEntities" value="6"/>
+				<property name="BlockDamage" value="500"/>
+				<property name="EntityDamage" value="150"/>
 				<property class="DamageBonus">
 					<property name="earth" value="0"/>
 				</property>
-		</property>
+			</property>
 			
 			<property name="DismemberTag_L_HeadGore"/>
 			<property name="DismemberTag_L_LeftLowerArmGore"/>
@@ -955,15 +964,15 @@
 			<!-- <property name="MatColor" value="rotten"/> -->
 			<property name="SoundExplodeWarn" value="hulkexplodewarning"/>
 			<property class="Explosion">
-			<property name="ParticleIndex" value="8"/>
-			<property name="RadiusBlocks" value="5"/>
-			<property name="RadiusEntities" value="6"/>
-			<property name="BlockDamage" value="500"/>
-			<property name="EntityDamage" value="150"/>
+				<property name="ParticleIndex" value="8"/>
+				<property name="RadiusBlocks" value="5"/>
+				<property name="RadiusEntities" value="6"/>
+				<property name="BlockDamage" value="500"/>
+				<property name="EntityDamage" value="150"/>
 				<property class="DamageBonus">
 					<property name="earth" value="0"/>
 				</property>
-		</property>
+			</property>
 			<!-- Gameplay zombieRotten -->
 			<property name="ExperienceGain" value="450"/>
 			<effect_group name="Base Effects">
@@ -1263,15 +1272,15 @@
 			
 			<property name="SoundExplodeWarn" value="hulkexplodewarning"/>
 			<property class="Explosion">
-			<property name="ParticleIndex" value="100"/>
-			<property name="RadiusBlocks" value="5"/>
-			<property name="RadiusEntities" value="6"/>
-			<property name="BlockDamage" value="500"/>
-			<property name="EntityDamage" value="150"/>
+				<property name="ParticleIndex" value="100"/>
+				<property name="RadiusBlocks" value="5"/>
+				<property name="RadiusEntities" value="6"/>
+				<property name="BlockDamage" value="500"/>
+				<property name="EntityDamage" value="150"/>
 				<property class="DamageBonus">
 					<property name="earth" value="0"/>
 				</property>
-		</property>
+			</property>
 			
 			<effect_group name="Base Effects">
 				<passive_effect name="EntityDamage" operation="perc_add" value="-0.1"/>
@@ -1290,15 +1299,15 @@
 			
 			<property name="SoundExplodeWarn" value="hulkexplodewarning"/>
 			<property class="Explosion">
-			<property name="ParticleIndex" value="101"/>
-			<property name="RadiusBlocks" value="5"/>
-			<property name="RadiusEntities" value="6"/>
-			<property name="BlockDamage" value="500"/>
-			<property name="EntityDamage" value="150"/>
+				<property name="ParticleIndex" value="101"/>
+				<property name="RadiusBlocks" value="5"/>
+				<property name="RadiusEntities" value="6"/>
+				<property name="BlockDamage" value="500"/>
+				<property name="EntityDamage" value="150"/>
 				<property class="DamageBonus">
 					<property name="earth" value="0"/>
 				</property>
-		</property>
+			</property>
 			
 			<effect_group name="Base Effects">
 				<passive_effect name="EntityDamage" operation="perc_add" value="-0.1"/>
@@ -1317,15 +1326,15 @@
 			
 			<property name="SoundExplodeWarn" value="hulkexplodewarning"/>
 			<property class="Explosion">
-			<property name="ParticleIndex" value="101"/>
-			<property name="RadiusBlocks" value="5"/>
-			<property name="RadiusEntities" value="6"/>
-			<property name="BlockDamage" value="500"/>
-			<property name="EntityDamage" value="150"/>
+				<property name="ParticleIndex" value="101"/>
+				<property name="RadiusBlocks" value="5"/>
+				<property name="RadiusEntities" value="6"/>
+				<property name="BlockDamage" value="500"/>
+				<property name="EntityDamage" value="150"/>
 				<property class="DamageBonus">
 					<property name="earth" value="0"/>
 				</property>
-		</property>
+			</property>
 			
 			<effect_group name="Base Effects">
 				<passive_effect name="HealthMax" operation="base_set" value="^healthWeakenedStrong"/>
@@ -1712,15 +1721,15 @@
 			<property name="MatColor" value="frozen"/>
 			<property name="SoundExplodeWarn" value="hulkexplodewarning"/>
 			<property class="Explosion">
-			<property name="ParticleIndex" value="100"/>
-			<property name="RadiusBlocks" value="5"/>
-			<property name="RadiusEntities" value="6"/>
-			<property name="BlockDamage" value="500"/>
-			<property name="EntityDamage" value="150"/>
+				<property name="ParticleIndex" value="100"/>
+				<property name="RadiusBlocks" value="5"/>
+				<property name="RadiusEntities" value="6"/>
+				<property name="BlockDamage" value="500"/>
+				<property name="EntityDamage" value="150"/>
 				<property class="DamageBonus">
 					<property name="earth" value="0"/>
 				</property>
-		</property>
+			</property>
 			<!-- Gameplay zombieFrozen -->
 			<property name="MoveSpeedAggro" value="0.2, 1.1"/>
 			<property name="ExperienceGain" value="800"/>
@@ -1743,15 +1752,15 @@
 			<property name="SoundExplodeWarn" value="hulkexplodewarning"/>
 			<property name="SoundExplodeWarn" value="hulkexplodewarning"/>
 			<property class="Explosion">
-			<property name="ParticleIndex" value="101"/>
-			<property name="RadiusBlocks" value="5"/>
-			<property name="RadiusEntities" value="6"/>
-			<property name="BlockDamage" value="500"/>
-			<property name="EntityDamage" value="150"/>
+				<property name="ParticleIndex" value="101"/>
+				<property name="RadiusBlocks" value="5"/>
+				<property name="RadiusEntities" value="6"/>
+				<property name="BlockDamage" value="500"/>
+				<property name="EntityDamage" value="150"/>
 				<property class="DamageBonus">
 					<property name="earth" value="0"/>
 				</property>
-		</property>
+			</property>
 			<!-- Gameplay zombieFrozen -->
 			<property name="MoveSpeedAggro" value="0.2, 1.1"/>
 			<property name="ExperienceGain" value="800"/>
@@ -2454,15 +2463,15 @@
 
 			<property name="SoundExplodeWarn" value="hulkexplodewarning"/>
 			<property class="Explosion">
-			<property name="ParticleIndex" value="101"/>
-			<property name="RadiusBlocks" value="5"/>
-			<property name="RadiusEntities" value="6"/>
-			<property name="BlockDamage" value="500"/>
-			<property name="EntityDamage" value="150"/>
+				<property name="ParticleIndex" value="101"/>
+				<property name="RadiusBlocks" value="5"/>
+				<property name="RadiusEntities" value="6"/>
+				<property name="BlockDamage" value="500"/>
+				<property name="EntityDamage" value="150"/>
 				<property class="DamageBonus">
 					<property name="earth" value="0"/>
 				</property>
-		</property>
+			</property>
 		</entity_class>
 		
 		<entity_class name="zombieHellsWendigo1" extends="zombieTemplateMale">
@@ -2550,8 +2559,8 @@
 		</entity_class>
 		
 		<!-- <entity_class name="animalMutantBug" extends="animalBear"> -->
-			<!-- <property name="SizeScale" value=".8"/> -->
-			<!-- <property name="Prefab" value="#@modfolder:Resources/mutantbug.unity3d?InsectMonster.prefab"/> -->
+		<!-- <property name="SizeScale" value=".8"/> -->
+		<!-- <property name="Prefab" value="#@modfolder:Resources/mutantbug.unity3d?InsectMonster.prefab"/> -->
 		<!-- </entity_class> -->
 			
 		<entity_class name="animalMutantBug" extends="animalTemplateHostile">
@@ -2773,7 +2782,7 @@
 			<property name="ExperienceGain" value="130"/><!-- XP Chicken -->
 			<property name="DeadBodyHitPoints" value="175"/>
 			<drop event="Harvest" name="foodRawMeat" count="0" tool_category="Butcher"/>
-			<drop event="Harvest" name="foodRawMeat" tag="butcherHarvest" count="10"/> <!-- animalChicken -->
+			<drop event="Harvest" name="foodRawMeat" tag="butcherHarvest" count="10"/><!-- animalChicken -->
 			<drop event="Harvest" name="resourceFeather" tag="butcherHarvest" count="23"/>
 			<drop event="Harvest" name="resourceBone" tag="butcherHarvest" count="5"/>
 			<drop event="Harvest" name="resourceBone" tag="allToolsHarvest" count="2"/>
@@ -2822,7 +2831,7 @@
 			<property name="DeadBodyHitPoints" value="175"/>
 
 			<drop event="Harvest" name="foodRawMeat" count="0" tool_category="Butcher"/>
-			<drop event="Harvest" name="foodRawMeat" tag="butcherHarvest" count="10"/> <!-- animalRabbit -->
+			<drop event="Harvest" name="foodRawMeat" tag="butcherHarvest" count="10"/><!-- animalRabbit -->
 			<drop event="Harvest" name="resourceLeather" tag="butcherHarvest" count="2"/>
 			<drop event="Harvest" name="resourceBone" tag="butcherHarvest" count="5"/>
 			<drop event="Harvest" name="resourceBone" tag="allToolsHarvest" count="2"/>
@@ -3048,7 +3057,7 @@
 		<if cond="gamepref('GameDifficulty') == '5'">
 			<append xpath="/entity_classes/entity_class[not (contains(@name,'Template')) and (starts-with(@name,'zombie')) or (starts-with(@name,'animal'))]">
 				<effect_group>
-					<passive_effect name="HealthMax" operation="perc_add" value=".2"/>		
+					<passive_effect name="HealthMax" operation="perc_add" value=".2"/>
 					<triggered_effect trigger="onSelfFirstSpawn" action="AddBuff" target="self" buff="buffEntitySpawnHeal"/>
 				</effect_group>
 			</append>

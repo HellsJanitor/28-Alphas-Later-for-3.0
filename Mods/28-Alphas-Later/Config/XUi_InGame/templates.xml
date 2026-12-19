@@ -118,4 +118,55 @@
 			</rect>
 		</recipe_output_row>
 	</append>
+	
+	<!-- CHARACTER SCREEN - STATUS EFFECT ENTRY WIDTH -->
+	<set xpath="//active_buff_entry/rect/@width">497</set>
+
+	<set xpath="//active_buff_entry/rect/sprite[@name='backgroundMain']/@width">503</set>
+
+	<set xpath="//active_buff_entry/rect/sprite[@name='background']/@width">499</set>
+
+	<set xpath="//active_buff_entry/rect/label/@width">443</set>
+
+	<!-- CRAFTING - INGREDIENT ROW WIDTHS -->
+
+	<set xpath="//ingredient_row_narrow/rect/rect[2]/sprite[1]/@size">166,43</set>
+	<set xpath="//ingredient_row_narrow/rect/rect[2]/sprite[2]/@size">172,47</set>
+	<set xpath="//ingredient_row_narrow/rect/rect[2]/label/@size">160,26</set>
+	<set xpath="//ingredient_row_narrow/rect/rect[2]/label/@pos">82,-23</set>
+
+	<set xpath="//ingredient_row_narrow/rect/rect[3]/@pos">237,0</set>
+	<set xpath="//ingredient_row_narrow/rect/rect[3]/sprite[1]/@size">110,43</set>
+	<set xpath="//ingredient_row_narrow/rect/rect[3]/sprite[2]/@size">116,47</set>
+	<set xpath="//ingredient_row_narrow/rect/rect[3]/label/@size">100,26</set>
+	<set xpath="//ingredient_row_narrow/rect/rect[3]/label/@pos">55,-23</set>
+
+	<!-- CRAFTING - MULTIPLE OUTPUT ROW WIDTHS -->
+
+	<set xpath="/templates/*[self::recipe_output_header or self::recipe_output_row]/rect/@width">347</set>
+
+	<set xpath="/templates/*[self::recipe_output_header or self::recipe_output_row]/rect/rect[2]/@width">166</set>
+	<set xpath="/templates/*[self::recipe_output_header or self::recipe_output_row]/rect/rect[2]/sprite[@name='backgroundMain']/@width">172</set>
+	<set xpath="/templates/*[self::recipe_output_header or self::recipe_output_row]/rect/rect[2]/label/@width">160</set>
+
+	<set xpath="//recipe_output_header/rect/rect[2]/label/@pos">82,-21</set>
+	<set xpath="//recipe_output_row/rect/rect[2]/label/@pos">82,-18</set>
+
+	<set xpath="/templates/*[self::recipe_output_header or self::recipe_output_row]/rect/rect[3]/@pos">237,0</set>
+	<set xpath="/templates/*[self::recipe_output_header or self::recipe_output_row]/rect/rect[3]/@width">110</set>
+	<set xpath="/templates/*[self::recipe_output_header or self::recipe_output_row]/rect/rect[3]/sprite[@name='backgroundMain']/@width">116</set>
+	<set xpath="/templates/*[self::recipe_output_header or self::recipe_output_row]/rect/rect[3]/label/@width">100</set>
+
+	<set xpath="//recipe_output_header/rect/rect[3]/label/@pos">55,-21</set>
+	<set xpath="//recipe_output_row/rect/rect[3]/label/@pos">55,-18</set>
+	
+	<!-- CRAFTING - UNLOCK OPTIONS TABLE -->
+	<set xpath="/templates/*[self::unlocked_by_header or self::unlocked_by_row]/rect/@width">347</set>
+
+	<!-- Unlock Options column -->
+	<set xpath="/templates/*[self::unlocked_by_header or self::unlocked_by_row]/rect/rect[2]/@width">204</set>
+	<set xpath="/templates/*[self::unlocked_by_header or self::unlocked_by_row]/rect/rect[2]/sprite[@name='backgroundMain']/@width">210</set>
+
+	<!-- Level column -->
+	<set xpath="/templates/*[self::unlocked_by_header or self::unlocked_by_row]/rect/rect[3]/@pos">269,0</set>
 </HellsJanitor>

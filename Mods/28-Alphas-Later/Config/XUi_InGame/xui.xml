@@ -78,4 +78,7 @@
 		<window name="HUDCenterStatDurabilityBars" anchor="CenterBottom"/>
 		<window name="HUDLeftActionSkills" anchor="CenterBottom"/>
 	</insertAfter>
+	
+	<!-- *** Chemistry station fuel window registration *** -->
+	<set xpath="/xui/window_group[@name='workstation_chemistryStation']/window[@name='windowFuel']/@name">windowChemistryFuel</set>
 </HellsJanitor>

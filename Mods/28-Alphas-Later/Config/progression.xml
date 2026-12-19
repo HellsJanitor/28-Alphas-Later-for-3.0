@@ -161,28 +161,28 @@
 	
 	<!-- *** unlocks for new drink container fill recipes -->
 	<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingFood']">
-		<display_entry icon="foodCornOnTheCob,foodCornBread,foodGrilledMeat,foodBoiledMeat,foodBaconAndEggs" name_key="foodT1-1,foodT1-2,foodT1-3,foodT1-4,foodT1-5" has_quality="false" unlock_level="2,4,6,8,10" >
+		<display_entry icon="foodCornOnTheCob,foodCornBread,foodGrilledMeat,foodBoiledMeat,foodBaconAndEggs" name_key="foodT1-1,foodT1-2,foodT1-3,foodT1-4,foodT1-5" has_quality="false" unlock_level="2,4,6,8,10">
 			<unlock_entry item="foodCornOnTheCob,foodBakedPotato" unlock_tier="1"/>
 			<unlock_entry item="foodCornBread,resourceFillFlaskGoldenrodTea" unlock_tier="2"/>
 			<unlock_entry item="foodGrilledMeat,resourceFillFlaskRedTea" unlock_tier="3"/>
 			<unlock_entry item="foodBoiledMeat,resourceFillSportsBottleYuccaJuice" unlock_tier="4"/>
 			<unlock_entry item="foodBaconAndEggs,resourceFillFlaskCoffee" unlock_tier="5"/>
 		</display_entry>
-		<display_entry icon="foodPumpkinBread,foodPumpkinPie,foodPumpkinCheesecake,foodMeatStew,foodSteakAndPotato" name_key="foodT2-1,foodT2-2,foodT2-3,foodT2-4,foodT2-5" has_quality="false" unlock_level="11,14,18,22,26" >
+		<display_entry icon="foodPumpkinBread,foodPumpkinPie,foodPumpkinCheesecake,foodMeatStew,foodSteakAndPotato" name_key="foodT2-1,foodT2-2,foodT2-3,foodT2-4,foodT2-5" has_quality="false" unlock_level="11,14,18,22,26">
 			<unlock_entry item="foodPumpkinBread,foodBlueberryPie,foodChickenNuggets" unlock_tier="1"/>
 			<unlock_entry item="foodPumpkinPie,drinkJarHoneyTea" unlock_tier="2"/>
 			<unlock_entry item="foodPumpkinCheesecake,foodRoadrunnerChickenJerky" unlock_tier="3"/>
 			<unlock_entry item="foodVegetableStew,foodMeatStew" unlock_tier="4"/>
 			<unlock_entry item="foodSteakAndPotato,foodAshChickenStew" unlock_tier="5"/>
 		</display_entry>
-		<display_entry icon="drinkYuccaJuiceSmoothie,foodHoboStew,foodFishTacos,foodChiliDog,foodHoneyGlazedSham" name_key="foodT3-1,foodT3-2,foodT3-3,foodT3-4,foodT3-5" has_quality="false" unlock_level="27,35,43,51,59" >
+		<display_entry icon="drinkYuccaJuiceSmoothie,foodHoboStew,foodFishTacos,foodChiliDog,foodHoneyGlazedSham" name_key="foodT3-1,foodT3-2,foodT3-3,foodT3-4,foodT3-5" has_quality="false" unlock_level="27,35,43,51,59">
 			<unlock_entry item="resourceFillSportsBottleYuccaSmoothie,drinkJarBeer" unlock_tier="1"/>
 			<unlock_entry item="foodHoboStew" unlock_tier="2"/>
 			<unlock_entry item="foodFishTacos" unlock_tier="3"/>
 			<unlock_entry item="foodChiliDog" unlock_tier="4"/>
 			<unlock_entry item="foodHoneyGlazedSham" unlock_tier="5"/>
 		</display_entry>
-		<display_entry icon="foodTunaFishGravyToast,foodShepardsPie,drinkJarGrandpasLearningElixir,foodSpaghetti,foodGumboStew" name_key="foodT4-1,foodT4-2,foodT4-3,foodT4-4,foodT4-5" has_quality="false" unlock_level="60,70,80,90,100" >
+		<display_entry icon="foodTunaFishGravyToast,foodShepardsPie,drinkJarGrandpasLearningElixir,foodSpaghetti,foodGumboStew" name_key="foodT4-1,foodT4-2,foodT4-3,foodT4-4,foodT4-5" has_quality="false" unlock_level="60,70,80,90,100">
 			<unlock_entry item="foodTunaFishGravyToast,drinkJarGrandpasAwesomeSauce" unlock_tier="1"/>
 			<unlock_entry item="foodShepardsPie,drinkJarGrandpasMoonshine" unlock_tier="2"/>
 			<unlock_entry item="drinkJarGrandpasLearningElixir,foodHoneyBrisket" unlock_tier="3"/>
@@ -241,17 +241,17 @@
 	
 	<!-- *** new medical items -->
 	<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingMedical']">
-		<display_entry icon="medicalFirstAidBandage,drugFortBites,medicalFirstAidAntiInfectionBandage" name_key="medicalT1-1,medicalT1-2,medicalT1-3" has_quality="false" unlock_level="5,10,15" >
+		<display_entry icon="medicalFirstAidBandage,drugFortBites,medicalFirstAidAntiInfectionBandage" name_key="medicalT1-1,medicalT1-2,medicalT1-3" has_quality="false" unlock_level="5,10,15">
 			<unlock_entry item="medicalFirstAidBandage" unlock_tier="1"/>
 			<unlock_entry item="drugFortBites" unlock_tier="2"/>
 			<unlock_entry item="medicalFirstAidAntiInfectionBandage" unlock_tier="3"/>
 		</display_entry>
-		<display_entry icon="medicalPlasterCast,drugHerbalAntibiotics,drugRecog" name_key="medicalT2-1,medicalT2-2,medicalT2-3" has_quality="false" unlock_level="20,30,40" >
+		<display_entry icon="medicalPlasterCast,drugHerbalAntibiotics,drugRecog" name_key="medicalT2-1,medicalT2-2,medicalT2-3" has_quality="false" unlock_level="20,30,40">
 			<unlock_entry item="medicalPlasterCast" unlock_tier="1"/>
 			<unlock_entry item="drugHerbalAntibiotics" unlock_tier="2"/>
 			<unlock_entry item="drugRecog" unlock_tier="3"/>
 		</display_entry>
-		<display_entry icon="medicalFirstAidKit,medicalFirstAidAntiInfectionKit,drugAntibiotics,drugSteroids" name_key="medicalT3-1,medicalT3-2,medicalT3-3,medicalT3-4" has_quality="false" unlock_level="45,50,60,75" >
+		<display_entry icon="medicalFirstAidKit,medicalFirstAidAntiInfectionKit,drugAntibiotics,drugSteroids" name_key="medicalT3-1,medicalT3-2,medicalT3-3,medicalT3-4" has_quality="false" unlock_level="45,50,60,75">
 			<unlock_entry item="medicalFirstAidKit" unlock_tier="1"/>
 			<unlock_entry item="medicalFirstAidAntiInfectionKit" unlock_tier="2"/>
 			<unlock_entry item="drugAntibiotics" unlock_tier="3"/>
@@ -329,4 +329,14 @@
 	<!-- *** change stupid bucket sound for packmule -->
 	<set xpath="/progression/perks/perk[@name='perkPackMule']/effect_group/triggered_effect[@sound='twitch_bucket_hit']/@sound">metalhitcloth</set>
 	
+	<!-- *** backpacks - remove quality progression gaps -->
+	<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingBackpack']/display_entry[@item='backpackSmall']/@unlock_level">1,9,16,24,31,39</set>
+
+	<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingBackpack']/display_entry[@item='backpackMedium']/@unlock_level">40,47,54,60,67,74</set>
+
+	<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingBackpack']/effect_group/passive_effect[@name='CraftingTier' and @tags='backpackSmall']/@level">9,16,24,31,39,100</set>
+
+	<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingBackpack']/effect_group/passive_effect[@name='RecipeTagUnlocked' and @tags='backpackSmall']/@level">1,100</set>
+
+	<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingBackpack']/effect_group/passive_effect[@name='CraftingTier' and @tags='backpackMedium']/@level">47,54,60,67,74,100</set>
 </HellsJanitor>

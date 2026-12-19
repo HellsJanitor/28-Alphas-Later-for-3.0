@@ -5521,4 +5521,9 @@
 	<prepend xpath="/items/item[@name='vehicleGyrocopterPlaceable']">
 		<property name="HJModSlotsByTier" value="5"/>
 	</prepend>
+	
+	<!-- *** Quality600 backpack capacity compatibility *** -->
+	<removeattribute xpath="/items/item[starts-with(@name,'backpack')]/effect_group/passive_effect[@name='BagSize']/@level"/>
+
+	<setattribute xpath="/items/item[starts-with(@name,'backpack')]/effect_group/passive_effect[@name='BagSize']" name="tier">1,2,3,4,5,6</setattribute>
 </HellsJanitor>

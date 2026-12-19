@@ -13,6 +13,7 @@
 			<property name="items" value="toolCanteen,foodSteakAndPotato,medicalFirstAidKit,meleeToolFlashlight02,resourceNiCdBattery,vehicleBicyclePlaceable"/>
 			<property name="item_counts" value="1,2,2,1,1,1"/>
 			<property name="slot_numbers" value="1,2,3,4,5,6"/>
+			<property name="hj_starting_water_units" value="2"/>
 		</action>
 		
 		<action class="AddQuest">
